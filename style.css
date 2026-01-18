@@ -1,0 +1,221 @@
+body {
+    background-color: #0b192f; /* Midnight Blue */
+    color: #d1b464; /* Warna Aksentuasi Emas */
+}
+
+
+.foto-kiri {
+    float: left;
+    width: 600px;
+    height: 400px;
+    border: 4px solid black;
+border-radius: 8px;
+}
+
+.foto-kanan {
+    float:right;
+    width: 600px;
+    height: 400px;
+    border: 4px solid black;
+border-radius: 8px;
+}
+
+.foto_kiri {
+ float: left;
+ width: 400px;
+height: 300px;
+border: 4px solid black;
+border-radius: 8px;
+}
+
+.foto_kanan_jakarta {
+    float:right;
+    width: 400px;
+    height: 300px;
+    border: 4px solid black;
+border-radius: 8px;
+}
+.foto_kiri_jakarta {
+  float: left;
+ width: 400px;
+height: 300px;
+border: 4px solid black;
+border-radius: 8px;
+}
+
+.judul-jakarta {
+  text-align: right;
+} 
+
+/* Container Navigasi */
+nav {
+    background-color: #112240; /* Warna biru sedikit lebih terang dari background body */
+    padding: 15px 0;
+    position: sticky; /* Membuat navigasi menempel di atas saat di-scroll */
+    top: 0;
+    z-index: 1000;
+    border: 3px solid black;
+    border-bottom: 2px solid #d1b464; /* Garis emas di bawah nav */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Menghilangkan bullet points dan merapikan list */
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* Menaruh menu di tengah */
+    gap: 30px; /* Jarak antar menu */
+}
+
+/* Gaya teks link */
+nav ul li a {
+    color: #d1b464; /* Warna emas */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease; /* Animasi halus saat hover */
+}
+
+/* Efek saat kursor menyentuh menu (Hover) */
+nav ul li a:hover {
+    color: #ffffff; /* Berubah putih */
+    text-shadow: 0 0 8px #d1b464; /* Efek cahaya emas */
+}
+
+/* Opsional: Memberikan ruang agar konten tidak tertutup nav saat klik link ID */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; 
+}
+
+/* Container Utama Footer */
+footer {
+    background-color: #020c1b; /* Lebih gelap dari background body */
+    color: #d1b464;
+    padding: 40px 0 20px 0;
+    margin-top: 50px;
+    border-top: 2px solid #d1b464;
+    clear: both; /* Agar tidak tertabrak gambar yang di-float */
+}
+
+/* Layout Kolom Footer */
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.footer-section h3 {
+    border-bottom: 1px solid #d1b464;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.footer-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a8b2d1; /* Warna teks sedikit redup agar tidak terlalu mencolok */
+}
+
+/* Link di Footer */
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+    color: #a8b2d1;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #d1b464;
+    padding-left: 5px; /* Efek bergeser sedikit saat hover */
+}
+
+/* Baris Hak Cipta di paling bawah */
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(209, 180, 100, 0.2);
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* ----- PERBAIKAN UNTUK MOBILE (RESPONSIVE) ----- */
+
+@media screen and (max-width: 768px) {
+    /* 1. Atur ulang container utama */
+    body {
+        padding: 10px;
+        overflow-x: hidden; /* Mencegah scroll ke samping */
+    }
+
+    /* 2. Navigasi Mobile */
+    nav ul {
+        flex-direction: column; /* Menu berderet ke bawah */
+        gap: 10px;
+        text-align: center;
+    }
+
+    nav ul li a {
+        font-size: 16px;
+    }
+
+    /* 3. Paksa Gambar menjadi Full Width dan tidak melayang (float) */
+    .foto-kiri, 
+    .foto-kanan, 
+    .foto_kiri, 
+    .foto_kanan_jakarta, 
+    .foto_kiri_jakarta {
+        float: none;      /* Menghilangkan float agar teks tidak terjepit */
+        display: block;   /* Gambar berdiri sendiri */
+        width: 100%;      /* Lebar gambar mengikuti lebar layar HP */
+        height: auto;     /* Tinggi otomatis agar gambar tidak gepeng */
+        margin: 10px 0;   /* Jarak atas bawah */
+        box-sizing: border-box;
+    }
+
+    /* 4. Judul Jakarta menjadi tengah di mobile agar lebih rapi */
+    .judul-jakarta {
+        text-align: center;
+    }
+
+    /* 5. Footer menjadi satu kolom */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 30px;
+    }
+
+    /* 6. Perataan teks paragraf */
+    p {
+        font-size: 14px;  /* Mengecilkan sedikit ukuran teks untuk HP */
+        line-height: 1.6;
+        text-align: left; /* Justify di HP kadang membuat jarak antar kata terlalu lebar */
+    }
+}
